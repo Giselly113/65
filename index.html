@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vyro Promo - Produtos</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#005bea" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    body { font-family: 'Nunito', sans-serif; background: linear-gradient(135deg, #f0f8ff, #f7eaff); margin:0; padding:0; display:flex; flex-direction:column; min-height:100vh; overflow-x:hidden;}
+    header { background: linear-gradient(90deg, #1d222a, #0c478a); padding:10px 20px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 2px 6px rgba(0,0,0,0.25); position:sticky; top:0; z-index:1000;}
+    .logo { font-size:26px; font-weight:800; color:#fff;}
+    .icons { display:flex; align-items:center; gap:12px; position:relative;}
+    .search-container-header { position:relative;}
+    .search-container-header input { padding:6px 30px 6px 12px; border-radius:20px; border:1px solid #ccc; font-size:14px; transition:all 0.2s;}
+    .search-container-header input:focus { border-color:#005bea; outline:none; box-shadow:0 0 6px rgba(0,91,234,0.3);}
+    .search-container-header .search-icon { position:absolute; right:10px; top:50%; transform:translateY(-50%); color:#555; font-size:14px;}
+    .login { color:#fff; font-size:20px; text-decoration:none;}
+    .login:hover { color:#ffd43b;}
+    .user-info { display:flex; align-items:center; gap:8px; font-weight:bold; color:#fff;}
+    .user-info img { width:30px; height:30px; border-radius:50%;}
+    .menu-toggle-btn { background:none; border:none; font-size:22px; cursor:pointer; color:#fff;}
+    .menu { display:none; flex-direction:column; position:absolute; top:50px; right:0; background:#fff; border-radius:8px; box-shadow:0 8px 20px rgba(0,0,0,0.15); min-width:180px; z-index:1001;}
+    .menu.show { display:flex;}
+    .menu a { padding:10px 15px; text-decoration:none; color:#000; display:flex; align-items:center; gap:8px;}
+    .menu a:hover { background:#f7f7f7;}
+    .grid-promocoes { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px,1fr)); gap:20px; padding:20px; max-width:1200px; margin:auto;}
+    .promocao { background:#fff; border-radius:12px; padding:15px; box-shadow:0 4px 12px rgba(0,0,0,0.1); position:relative; display:flex; flex-direction:column; align-items:center; transition:all 0.3s ease-in-out; overflow:hidden; cursor:pointer;}
+    .promocao:hover { transform:translateY(-6px); box-shadow:0 10px 20px rgba(0,0,0,0.2);}
+    .produto-img { width:65%; height:180px; object-fit:contain; margin-bottom:10px; border-radius:10px; transition:transform 0.3s;}
+    .promocao:hover .produto-img { transform:scale(1.05);}
+    .promocao-info { display:flex; flex-direction:column; width:100%; gap:5px; align-items:center;}
+    .titulo-produto { font-size:16px; font-weight:bold; margin:0; text-align:center;}
+    .timer { font-size:12px; color:#555; text-align:center; margin:10px 0;}
+    .preco-box { font-size:18px; font-weight:bold; color:#054bac; background:rgba(0,234,94,0.15); padding:6px 12px; border-radius:6px; margin-top:10px; display:inline-block; align-self:flex-start;}
+    .btn-ver { background:linear-gradient(45deg, #000000, #0b4c9c); color:#fff; padding:6px 14px; border-radius:25px; font-weight:bold; text-align:center; width:75%; text-decoration:none; margin-top:8px; transition:all 0.2s;}
+    .btn-ver:hover { background:linear-gradient(45deg,#000,#000); transform:scale(1.05);}
+    .logo-loja { width:55px; height:55px; border-radius:50%; object-fit:cover; position:absolute; top:15px; right:15px; box-shadow:0 4px 12px rgba(0,0,0,0.3); border:2px solid #fff; background:#fff; transition:transform 0.3s;}
+    .promocao:hover .logo-loja { transform:rotate(10deg) scale(1.1);}
+    .banner img { width:100%; height:auto; display:block; border:3px solid #0c0e11; border-radius:12px; margin:15px auto; box-shadow:0 4px 12px rgba(0,0,0,0.15); max-width:1200px;}
+    footer { background: linear-gradient(135deg,#ffffff,#ffffff); color:#000000; text-align:center; padding:15px 0; font-size:14px; margin-top:auto;}
+    #installAppBtn {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(45deg, #005bea, #00c6ff);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 20px;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+      cursor: pointer;
+      z-index: 2000;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    #installAppBtn:hover { transform: scale(1.05); box-shadow: 0 6px 14px rgba(0,0,0,0.3); }
+    @media(max-width:768px) { .grid-promocoes{grid-template-columns:1fr;padding:10px;} .produto-img{height:200px;} .search-container-header input{width:120px;} #installAppBtn{bottom:15px; right:15px; padding:10px 18px; font-size:14px;} }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="logo">VYRO</div>
+  <div class="icons">
+    <div class="search-container-header">
+      <input type="text" id="searchInputHeader" placeholder="Buscar produto..." />
+      <i class="fas fa-search search-icon"></i>
+    </div>
+    <a href="login.html" id="loginBtn" class="login"><i class="fas fa-user"></i></a>
+    <span id="userInfo" class="user-info" style="display:none;">
+      <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Usuário" />
+      <span id="userName"></span>
+    </span>
+    <button id="menuToggle" class="menu-toggle-btn"><i class="fas fa-bars"></i></button>
+    <nav class="menu" id="menu">
+      <a href="index.html"><i class="fas fa-home"></i> Início</a>
+      <a href="contato.html"><i class="fas fa-envelope"></i> Contato</a>
+      <a href="https://chat.whatsapp.com/KqJZp4XchtzALHwo2Y3Dp6" target="_blank"><i class="fas fa-users"></i> Grupo</a>
+      <a href="admin.html"><i class="fas fa-lock"></i> Área Restrita</a>
+    </nav>
+    <a href="#" id="logoutLink" style="display:none; color:red; margin-left: 10px;"><i class="fas fa-sign-out-alt"></i> Sair</a>
+  </div>
+</header>
+
+<section class="promocoes">
+  <div class="grid-promocoes" id="listaProdutos"></div>
+</section>
+
+<!-- Botão flutuante para instalar PWA -->
+<button id="installAppBtn">📲 Instalar App</button>
+
+<footer>© 2025 Vyro Promo - Todos os direitos reservados</footer>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBKBfq3LVRX9CWchlx4Xl-1k03NxEjXhMU",
+    authDomain: "garimpatudo-c1d44.firebaseapp.com",
+    projectId: "garimpatudo-c1d44",
+    storageBucket: "garimpatudo-c1d44.appspot.com",
+    messagingSenderId: "1095541536253",
+    appId: "1:1095541536253:web:3ca5da84d0fff9fc9c1594"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth();
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js")
+      .then(() => console.log("✅ Service Worker registrado"))
+      .catch(err => console.error("❌ Erro no Service Worker:", err));
+  }
+
+  // ======== BOTÃO INSTALAR PWA ======== //
+  let deferredPrompt;
+  const installButton = document.getElementById('installAppBtn');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installButton.style.display = 'block'; // mostra botão no mobile e desktop
+  });
+
+  installButton.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') console.log('✅ App instalado');
+    else console.log('❌ Instalação cancelada');
+    deferredPrompt = null;
+    installButton.style.display = 'none';
+  });
+
+  // ======== CARREGAR PRODUTOS FIRESTORE ======== //
+  function formatarTempo(ts){
+    if(!ts) return "Tempo desconhecido";
+    const d = ts.toDate ? ts.toDate() : new Date(ts);
+    const diff = Math.floor((new Date() - d)/1000);
+    if(diff<60) return "Postado agora";
+    const min = Math.floor(diff/60);
+    if(min<60) return `Postado há ${min} min`;
+    const h = Math.floor(min/60);
+    if(h<24) return `Postado há ${h}h`;
+    const dS = Math.floor(h/24);
+    return `Postado há ${dS} dia${dS>1?"s":""}`;
+  }
+
+  async function carregarProdutos(termo="") {
+    const lista = document.getElementById("listaProdutos");
+    lista.innerHTML = "<p>Carregando produtos...</p>";
+    try {
+      const q = query(collection(db, "produtos"), orderBy("timestamp", "desc"));
+      const snap = await getDocs(q);
+      lista.innerHTML = "";
+      let achou = false;
+
+      snap.forEach(docSnap => {
+        const p = docSnap.data();
+        const id = docSnap.id;
+
+        if (!termo || (p.nome && p.nome.toLowerCase().includes(termo.toLowerCase()))) {
+          achou = true;
+          const div = document.createElement("div");
+          div.classList.add("promocao");
+          div.onclick = () => window.location.href = `resumo.html?id=${id}`;
+          const tempoPostagem = p.timestamp ? formatarTempo(p.timestamp) : "Tempo desconhecido";
+
+          div.innerHTML = `
+            <img src="${p.imagem || 'https://via.placeholder.com/200'}" class="produto-img" alt="${p.nome}">
+            <div class="promocao-info">
+              <h4 class="titulo-produto">${p.nome || 'Produto sem nome'}</h4>
+              <div class="timer">${tempoPostagem}</div>
+              <div class="preco-box">R$ ${p.preco || '-'}</div>
+              <a class="btn-ver">Pegar promoção</a>
+            </div>
+            <img src="${p.logoLoja || 'https://via.placeholder.com/80'}" class="logo-loja" alt="Logo da Loja">
+          `;
+          lista.appendChild(div);
+        }
+      });
+      if (!achou) lista.innerHTML = "<p>Nenhum produto encontrado.</p>";
+    } catch (err) {
+      console.error("Erro ao carregar produtos:", err);
+      lista.innerHTML = "<p>Erro ao carregar produtos.</p>";
+    }
+  }
+
+  window.addEventListener("load", () => carregarProdutos());
+
+  // ======== MENU E LOGIN ======== //
+  const menu = document.getElementById("menu");
+  const toggle = document.getElementById("menuToggle");
+  toggle.addEventListener("click",()=>menu.classList.toggle("show"));
+  document.addEventListener("click",(e)=>{if(!menu.contains(e.target) && !toggle.contains(e.target)) menu.classList.remove("show");});
+
+  const loginBtn = document.getElementById("loginBtn");
+  const userInfo = document.getElementById("userInfo");
+  const userName = document.getElementById("userName");
+  const logoutLink = document.getElementById("logoutLink");
+
+  onAuthStateChanged(auth, user => {
+    if (user) {
+      userName.innerText = user.displayName || user.email;
+      loginBtn.style.display = "none";
+      userInfo.style.display = "flex";
+      logoutLink.style.display = "inline-block";
+    } else {
+      loginBtn.style.display = "inline-block";
+      userInfo.style.display = "none";
+      logoutLink.style.display = "none";
+    }
+  });
+
+  logoutLink.addEventListener("click", async e => {
+    e.preventDefault();
+    await signOut(auth);
+    window.location.href = "login.html";
+  });
+
+  // ======== PESQUISA ======== //
+  document.getElementById("searchInputHeader").addEventListener("input",(e)=>{
+    const termo = e.target.value.trim().toLowerCase();
+    const prods = document.querySelectorAll(".promocao");
+    prods.forEach(p=>{
+      const nome = p.querySelector(".titulo-produto").textContent.toLowerCase();
+      p.style.display = nome.includes(termo)? "flex":"none";
+    });
+  });
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+<meta name="lomadee" content="2324685" />
